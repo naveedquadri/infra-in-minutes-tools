@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infra in Minutes Tools — Free Infrastructure Calculators</title>
+  <meta name="description" content="Free calculators for network and infrastructure engineers: TCP throughput and buffer sizing, subnetting, MTU/VPN overhead, and transfer time.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Infra in Minutes <span>Tools</span></h1>
+    <p>Free calculators for network &amp; infrastructure engineers. No sign-up, runs entirely in your browser.</p>
+  </header>
+
+  <main>
+    <section class="card" id="tcp">
+      <h2>TCP throughput &amp; buffer sizing</h2>
+      <p class="hint">One TCP flow can never beat <code>window ÷ RTT</code>. Size the window to the bandwidth-delay product to fill the link.</p>
+      <div class="grid">
+        <label>TCP window / buffer max (MiB)
+          <input id="tcp-window" type="number" value="4" min="0" step="any">
+        </label>
+        <label>Round-trip time (ms)
+          <input id="tcp-rtt" type="number" value="100" min="0" step="any">
+        </label>
+        <label>Link speed (Gbps)
+          <input id="tcp-link" type="number" value="1" min="0" step="any">
+        </label>
+      </div>
+      <div class="result" id="tcp-result" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="subnet">
+      <h2>Subnet calculator</h2>
+      <p class="hint">Network, broadcast, usable range and host count for any IPv4 CIDR.</p>
+      <div class="grid">
+        <label>IP address
+          <input id="subnet-ip" type="text" value="192.168.20.1" spellcheck="false">
+        </label>
+        <label>Prefix length (/n)
+          <input id="subnet-prefix" type="number" value="24" min="0" max="32" step="1">
+        </label>
+      </div>
+      <div class="result" id="subnet-result" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="mtu">
+      <h2>MTU &amp; VPN overhead</h2>
+      <p class="hint">Effective MTU and TCP MSS after tunnel encapsulation. Overheads are typical planning estimates — exact values vary with cipher and options.</p>
+      <div class="grid">
+        <label>Path MTU (bytes)
+          <input id="mtu-path" type="number" value="1500" min="0" step="1">
+        </label>
+        <label>Encapsulation
+          <select id="mtu-encap"></select>
+        </label>
+      </div>
+      <div class="result" id="mtu-result" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="transfer">
+      <h2>Transfer time</h2>
+      <p class="hint">How long a copy really takes once protocol overhead and real-world efficiency are counted.</p>
+      <div class="grid">
+        <label>Data size (GB)
+          <input id="transfer-size" type="number" value="100" min="0" step="any">
+        </label>
+        <label>Bandwidth (Mbps)
+          <input id="transfer-bandwidth" type="number" value="1000" min="0" step="any">
+        </label>
+        <label>Efficiency (%)
+          <input id="transfer-efficiency" type="number" value="90" min="1" max="100" step="any">
+        </label>
+      </div>
+      <div class="result" id="transfer-result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built for the <strong>Infrastructure in Minutes</strong> community. Formulas and source are in the repository README.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

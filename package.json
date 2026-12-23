@@ -1,0 +1,1 @@
+{"description":"Free infrastructure calculators: TCP throughput and buffer sizing, subnetting, MTU/VPN overhead, and transfer time.","license":"MIT","name":"infra-in-minutes-tools","private":true,"scripts":{"start":"python3 -m http.server 8000","test":"node --test"},"type":"module","version":"0.1.0"}
