@@ -94,6 +94,13 @@ export const ENCAPSULATION_OVERHEAD = {
   vxlan: { label: "VXLAN", bytes: 50 },
   wireguard: { label: "WireGuard (IPv4 outer)", bytes: 60 },
   ipsecNatT: { label: "IPsec ESP tunnel + NAT-T (typical)", bytes: 73 },
+  // SD-WAN overlays: Cisco Catalyst SD-WAN defaults to a 1442-byte tunnel
+  // MTU for IPsec and 1468 for GRE on a 1500-byte path (58 / 32 bytes of
+  // overhead). FortiGate SD-WAN rides IPsec; with NAT-T and AES256-SHA256
+  // the tunnel MTU is typically 1422 (78 bytes of overhead).
+  sdwanIpsec: { label: "SD-WAN IPsec (Cisco Catalyst SD-WAN default)", bytes: 58 },
+  sdwanGre: { label: "SD-WAN GRE (Cisco Catalyst SD-WAN default)", bytes: 32 },
+  sdwanFortinetNatT: { label: "SD-WAN IPsec + NAT-T (FortiGate, AES256-SHA256 typical)", bytes: 78 },
 };
 
 export function mtuInfo(pathMtu, overheadBytes) {

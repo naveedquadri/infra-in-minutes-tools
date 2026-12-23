@@ -33,9 +33,13 @@ host routes.
 ### 3. MTU & VPN overhead
 
 Effective MTU and TCP MSS after encapsulation (PPPoE, GRE, VXLAN, WireGuard,
-IPsec ESP + NAT-T). Overheads are typical planning estimates — exact values
-vary with cipher, options and padding. Example: IPsec NAT-T on a 1500-byte
-path gives a 1427-byte effective MTU and a 1387-byte MSS to clamp to.
+IPsec ESP + NAT-T, and SD-WAN overlays). Overheads are typical planning
+estimates — exact values vary with cipher, options and padding. Examples on
+a 1500-byte path: IPsec NAT-T gives a 1427-byte effective MTU and a
+1387-byte MSS to clamp to; Cisco Catalyst SD-WAN defaults to a 1442-byte
+tunnel MTU for IPsec (1402 MSS) and 1468 for GRE (1428 MSS); FortiGate
+SD-WAN over IPsec + NAT-T (AES256-SHA256) typically lands at 1422
+(1382 MSS).
 
 ### 4. Transfer time
 

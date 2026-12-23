@@ -62,6 +62,17 @@ test("IPsec NAT-T on a 1500 path MTU", () => {
   assert.equal(info.tcpMss, 1387);
 });
 
+test("SD-WAN overheads match vendor tunnel MTUs on a 1500 path", () => {
+  // Cisco Catalyst SD-WAN defaults: IPsec tunnel MTU 1442, GRE 1468.
+  assert.equal(mtuInfo(1500, 58).effectiveMtu, 1442);
+  assert.equal(mtuInfo(1500, 58).tcpMss, 1402);
+  assert.equal(mtuInfo(1500, 32).effectiveMtu, 1468);
+  assert.equal(mtuInfo(1500, 32).tcpMss, 1428);
+  // FortiGate SD-WAN (IPsec + NAT-T, AES256-SHA256): tunnel MTU 1422.
+  assert.equal(mtuInfo(1500, 78).effectiveMtu, 1422);
+  assert.equal(mtuInfo(1500, 78).tcpMss, 1382);
+});
+
 test("transfer time honours efficiency", () => {
   const r = transferTime({ sizeGB: 100, bandwidthMbps: 1000, efficiencyPct: 90 });
   assert.equal(r.effectiveMbps, 900);
