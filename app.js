@@ -6,7 +6,7 @@ import {
   subnetInfo,
   tcpSizing,
   transferTime,
-} from "./calc.js";
+} from "./calc.js?v=2";
 
 const $ = (id) => document.getElementById(id);
 const num = (id) => Number($(id).value);
